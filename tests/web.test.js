@@ -56,7 +56,9 @@ test('comandos: menu, daily y trabajar usan los datos reales y los guardan', asy
   const { token } = await sesion(almacen, id)
 
   const menu = await W.comando({ almacen, cfg, token, texto: '.menu', ahora: T0 })
-  assert.match(JSON.stringify(menu.respuestas), /daily/, 'los comandos van en el desplegable')
+  assert.match(JSON.stringify(menu.respuestas), /menu economia/, 'las categorías van en el desplegable')
+  const eco = await W.comando({ almacen, cfg, token, texto: '.menu economia', ahora: T0 })
+  assert.match(JSON.stringify(eco.respuestas), /daily/, 'los comandos de la categoría van en su desplegable')
   assert.match(texto(menu), /Nivel/, 'la tarjeta muestra los datos de quien lo pide')
   assert.doesNotMatch(JSON.stringify(menu.respuestas), /serbot|antienlaces/, 'solo comandos que funcionan en la web')
 
@@ -132,7 +134,7 @@ test('las respuestas con botones llegan con sus atajos y desplegables', async ()
   assert.equal(juego.respuestas[0].botones.length, 3, 'otra ronda con un toque')
   const menu = await W.comando({ almacen, cfg, token, texto: 'menu', ahora: T0 + 2000 })
   const secciones = menu.respuestas[0].secciones
-  assert.ok(secciones.length >= 2 && secciones.every((s) => s.filas.length && s.filas.every((f) => f.cmd)))
+  assert.ok(secciones.length >= 1 && secciones.every((s) => s.filas.length && s.filas.every((f) => f.cmd)))
   const ruleta = await W.comando({ almacen, cfg, token, texto: 'ruleta', ahora: T0 + 3000 })
   assert.deepEqual(ruleta.respuestas[0].botones.map((b) => b.cmd), ['ruleta 100 rojo', 'ruleta 100 negro', 'ruleta 100 verde'])
 })
